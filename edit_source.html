@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Source</title>
+</head>
+<body>
+
+<h2>Edit Source</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="text" name="title" value="{{ source.title }}" required>
+    <br><br>
+
+    <textarea name="text" rows="10" cols="60">{{ source.text }}</textarea>
+    <br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<br>
+<a href="/project/{{ source.project.id }}/">⬅ Back</a>
+
+</body>
+</html>

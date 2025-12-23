@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Source</title>
+</head>
+<body>
+
+<h2>Add {{ type|title }} Source</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="title" placeholder="Source title" required>
+    <br><br>
+
+    {% if type == "text" %}
+        <textarea name="text" rows="10" cols="60" placeholder="Paste text here"></textarea>
+    {% else %}
+        <input type="file" name="file" accept="audio/*" required>
+    {% endif %}
+
+    <br><br>
+    <button type="submit">Save</button>
+</form>
+
+<br>
+<a href="/project/{{ project.id }}/">⬅ Back</a>
+
+</body>
+</html>
